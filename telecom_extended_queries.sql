@@ -34,7 +34,7 @@ JOIN
 JOIN 
     data_usage du ON s.subscription_id = du.subscription_id
 GROUP BY 
-    c.name;
+    c.customer_id, c.name;
 
 -- 5. Find the customer with the highest total call duration
 SELECT 
@@ -107,7 +107,7 @@ LEFT JOIN
 LEFT JOIN 
     call_records cr ON s.subscription_id = cr.subscription_id
 GROUP BY 
-    c.name;
+    c.customer_id, c.name;
 
 -- 10. Customers with at least one bill and zero extra charges on every bill
 SELECT c.customer_id, c.name
